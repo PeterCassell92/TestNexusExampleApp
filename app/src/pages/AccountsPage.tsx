@@ -107,8 +107,8 @@ export function AccountsPage() {
 
         {selectedAccountData && (
           <div className="account-details" data-testid="account-details">
-            <h2>{selectedAccountData.name}</h2>
-            <p style={{ fontSize: '24px', marginTop: '10px' }}>
+            <h2 data-testid="selected-account-name">{selectedAccountData.name}</h2>
+            <p style={{ fontSize: '24px', marginTop: '10px' }} data-testid="selected-account-balance">
               ${selectedAccountData.balance.toFixed(2)}
             </p>
             <button
@@ -130,7 +130,7 @@ export function AccountsPage() {
         )}
 
         {transactions.length > 0 && (
-          <div style={{ marginTop: '40px' }}>
+          <div style={{ marginTop: '40px' }} data-testid="transactions-section">
             <h2>Recent Transactions</h2>
             <TransactionsTable transactions={transactions} />
           </div>

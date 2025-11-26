@@ -29,11 +29,11 @@ export function DashboardPage() {
         <div style={{ marginTop: '30px' }}>
           <h2>Quick Stats</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', marginTop: '20px' }}>
-            <div className="account-card">
+            <div className="account-card" data-testid="total-balance-card">
               <h3>Total Balance</h3>
               <p style={{ fontSize: '24px', fontWeight: 'bold', marginTop: '10px' }}>$12,450.00</p>
             </div>
-            <div className="account-card">
+            <div className="account-card" data-testid="active-accounts-card">
               <h3>Active Accounts</h3>
               <p style={{ fontSize: '24px', fontWeight: 'bold', marginTop: '10px' }}>3</p>
             </div>

@@ -63,8 +63,8 @@ export function DepositModal({ onClose, onDeposit }: DepositModalProps) {
 
   const renderBankDetailsStage = () => (
     <>
-      <div className="modal-header">Deposit Funds - Bank Details</div>
-      <div style={{ marginBottom: '20px', color: '#6c757d' }}>
+      <div className="modal-header" data-testid="deposit-modal-header">Deposit Funds - Bank Details</div>
+      <div style={{ marginBottom: '20px', color: '#6c757d' }} data-testid="deposit-stage-indicator">
         Step 1 of 3: Enter your bank details
       </div>
       <div className="form-group">
@@ -136,8 +136,8 @@ export function DepositModal({ onClose, onDeposit }: DepositModalProps) {
 
   const renderAmountStage = () => (
     <>
-      <div className="modal-header">Deposit Funds - Amount</div>
-      <div style={{ marginBottom: '20px', color: '#6c757d' }}>
+      <div className="modal-header" data-testid="deposit-modal-header">Deposit Funds - Amount</div>
+      <div style={{ marginBottom: '20px', color: '#6c757d' }} data-testid="deposit-stage-indicator">
         Step 2 of 3: Enter deposit amount
       </div>
       <div className="form-group">
@@ -178,26 +178,26 @@ export function DepositModal({ onClose, onDeposit }: DepositModalProps) {
 
   const renderConfirmationStage = () => (
     <>
-      <div className="modal-header">Deposit Funds - Confirmation</div>
-      <div style={{ marginBottom: '20px', color: '#6c757d' }}>
+      <div className="modal-header" data-testid="deposit-modal-header">Deposit Funds - Confirmation</div>
+      <div style={{ marginBottom: '20px', color: '#6c757d' }} data-testid="deposit-stage-indicator">
         Step 3 of 3: Confirm your deposit
       </div>
-      <div style={{ marginBottom: '20px' }}>
+      <div style={{ marginBottom: '20px' }} data-testid="deposit-confirmation-details">
         <h3 style={{ marginBottom: '15px', fontSize: '18px' }}>Deposit Details</h3>
         <div style={{ padding: '15px', backgroundColor: '#f8f9fa', borderRadius: '4px' }}>
-          <div style={{ marginBottom: '10px' }}>
+          <div style={{ marginBottom: '10px' }} data-testid="confirmation-amount">
             <strong>Amount:</strong> ${parseFloat(amount).toFixed(2)}
           </div>
-          <div style={{ marginBottom: '10px' }}>
+          <div style={{ marginBottom: '10px' }} data-testid="confirmation-bank-name">
             <strong>Bank Name:</strong> {bankDetails.bankName}
           </div>
-          <div style={{ marginBottom: '10px' }}>
+          <div style={{ marginBottom: '10px' }} data-testid="confirmation-account-holder">
             <strong>Account Holder:</strong> {bankDetails.accountHolderName}
           </div>
-          <div style={{ marginBottom: '10px' }}>
+          <div style={{ marginBottom: '10px' }} data-testid="confirmation-account-number">
             <strong>Account Number:</strong> {bankDetails.accountNumber}
           </div>
-          <div>
+          <div data-testid="confirmation-sort-code">
             <strong>Sort Code:</strong> {bankDetails.sortCode}
           </div>
         </div>

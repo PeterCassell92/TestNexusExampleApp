@@ -1,0 +1,339 @@
+{
+  "components": [
+    {
+      "componentName": "App",
+      "filePath": "src/App.tsx",
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "BrowserRouter",
+            "Routes",
+            "Route",
+            "Navigate"
+          ],
+          "isComponent": false
+        },
+        {
+          "source": "./pages/LoginPage",
+          "specifiers": [
+            "LoginPage"
+          ],
+          "isComponent": true
+        },
+        {
+          "source": "./pages/DashboardPage",
+          "specifiers": [
+            "DashboardPage"
+          ],
+          "isComponent": true
+        },
+        {
+          "source": "./pages/AccountsPage",
+          "specifiers": [
+            "AccountsPage"
+          ],
+          "isComponent": true
+        }
+      ],
+      "componentsUsed": [
+        {
+          "name": "BrowserRouter",
+          "importedFrom": "react-router-dom"
+        },
+        {
+          "name": "Routes",
+          "importedFrom": "react-router-dom"
+        },
+        {
+          "name": "Route",
+          "importedFrom": "react-router-dom"
+        },
+        {
+          "name": "Navigate",
+          "importedFrom": "react-router-dom"
+        },
+        {
+          "name": "LoginPage",
+          "importedFrom": "./pages/LoginPage"
+        },
+        {
+          "name": "DashboardPage",
+          "importedFrom": "./pages/DashboardPage"
+        },
+        {
+          "name": "AccountsPage",
+          "importedFrom": "./pages/AccountsPage"
+        }
+      ],
+      "exports": [
+        "default"
+      ]
+    },
+    {
+      "componentName": "DepositModal",
+      "filePath": "src/components/DepositModal.tsx",
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ],
+          "isComponent": false
+        }
+      ],
+      "componentsUsed": [],
+      "exports": [
+        "DepositModal"
+      ]
+    },
+    {
+      "componentName": "Sidebar",
+      "filePath": "src/components/Sidebar.tsx",
+      "imports": [],
+      "componentsUsed": [],
+      "exports": [
+        "Sidebar"
+      ]
+    },
+    {
+      "componentName": "Toast",
+      "filePath": "src/components/Toast.tsx",
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect"
+          ],
+          "isComponent": false
+        }
+      ],
+      "componentsUsed": [],
+      "exports": [
+        "Toast"
+      ]
+    },
+    {
+      "componentName": "TransactionsTable",
+      "filePath": "src/components/TransactionsTable.tsx",
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "useMemo"
+          ],
+          "isComponent": false
+        },
+        {
+          "source": "../types/Transaction",
+          "specifiers": [
+            "TransactionRecord"
+          ],
+          "isComponent": true
+        }
+      ],
+      "componentsUsed": [],
+      "exports": [
+        "TransactionsTable"
+      ]
+    },
+    {
+      "componentName": "main",
+      "filePath": "src/main.tsx",
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ],
+          "isComponent": false
+        },
+        {
+          "source": "react-dom/client",
+          "specifiers": [
+            "ReactDOM"
+          ],
+          "isComponent": false
+        },
+        {
+          "source": "./App",
+          "specifiers": [
+            "App"
+          ],
+          "isComponent": true
+        },
+        {
+          "source": "./index.css",
+          "specifiers": [],
+          "isComponent": true
+        }
+      ],
+      "componentsUsed": [
+        {
+          "name": "React.StrictMode"
+        },
+        {
+          "name": "App",
+          "importedFrom": "./App"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "componentName": "AccountsPage",
+      "filePath": "src/pages/AccountsPage.tsx",
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ],
+          "isComponent": false
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useNavigate"
+          ],
+          "isComponent": false
+        },
+        {
+          "source": "../components/Sidebar",
+          "specifiers": [
+            "Sidebar"
+          ],
+          "isComponent": true
+        },
+        {
+          "source": "../components/DepositModal",
+          "specifiers": [
+            "DepositModal"
+          ],
+          "isComponent": true
+        },
+        {
+          "source": "../components/Toast",
+          "specifiers": [
+            "Toast"
+          ],
+          "isComponent": true
+        },
+        {
+          "source": "../components/TransactionsTable",
+          "specifiers": [
+            "TransactionsTable"
+          ],
+          "isComponent": true
+        },
+        {
+          "source": "../types/Transaction",
+          "specifiers": [
+            "TransactionRecord"
+          ],
+          "isComponent": true
+        }
+      ],
+      "componentsUsed": [
+        {
+          "name": "Sidebar",
+          "importedFrom": "../components/Sidebar"
+        },
+        {
+          "name": "TransactionsTable",
+          "importedFrom": "../components/TransactionsTable"
+        },
+        {
+          "name": "DepositModal",
+          "importedFrom": "../components/DepositModal"
+        },
+        {
+          "name": "Toast",
+          "importedFrom": "../components/Toast"
+        }
+      ],
+      "exports": [
+        "AccountsPage"
+      ]
+    },
+    {
+      "componentName": "DashboardPage",
+      "filePath": "src/pages/DashboardPage.tsx",
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "useMemo"
+          ],
+          "isComponent": false
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useNavigate"
+          ],
+          "isComponent": false
+        },
+        {
+          "source": "../components/Sidebar",
+          "specifiers": [
+            "Sidebar"
+          ],
+          "isComponent": true
+        },
+        {
+          "source": "../components/TransactionsTable",
+          "specifiers": [
+            "TransactionsTable"
+          ],
+          "isComponent": true
+        },
+        {
+          "source": "../utils/generateTransactions",
+          "specifiers": [
+            "generateTransactions"
+          ],
+          "isComponent": true
+        }
+      ],
+      "componentsUsed": [
+        {
+          "name": "Sidebar",
+          "importedFrom": "../components/Sidebar"
+        },
+        {
+          "name": "TransactionsTable",
+          "importedFrom": "../components/TransactionsTable"
+        }
+      ],
+      "exports": [
+        "DashboardPage"
+      ]
+    },
+    {
+      "componentName": "LoginPage",
+      "filePath": "src/pages/LoginPage.tsx",
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ],
+          "isComponent": false
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useNavigate"
+          ],
+          "isComponent": false
+        }
+      ],
+      "componentsUsed": [],
+      "exports": [
+        "LoginPage"
+      ]
+    }
+  ]
+}

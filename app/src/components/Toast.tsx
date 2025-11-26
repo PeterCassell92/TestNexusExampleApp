@@ -50,7 +50,7 @@ export function Toast({ message, type = 'success', onClose, duration = 3000 }: T
         animation: 'slideIn 0.3s ease-out',
       }}
     >
-      <div style={{ flex: 1 }}>{message}</div>
+      <div style={{ flex: 1 }} data-testid="toast-message">{message}</div>
       <button
         onClick={onClose}
         data-testid="toast-close-button"
