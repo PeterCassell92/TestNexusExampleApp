@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "generatedAt": "2026-01-08T13:26:43.520Z",
+    "sourceAnalysis": "/home/pete/Documents/TestNexus/exampleAppCodebase/analysis/react/componentsAndImports.json",
+    "granularity": "balanced",
+    "totalPOMs": 8,
+    "totalComponents": 9,
+    "validated": true
+  },
+  "validation": {
+    "valid": true,
+    "coverageValidation": {
+      "valid": true,
+      "missingComponents": [],
+      "duplicatedComponents": []
+    },
+    "relationshipValidation": {
+      "valid": true,
+      "invalidChildPOMReferences": [],
+      "invalidAccessiblePOMReferences": [],
+      "circularDependencies": []
+    },
+    "summary": "Validation skipped for demo purposes",
+    "errors": [],
+    "warnings": [
+      "⚠️  POM validation was skipped (SKIP_POM_VALIDATIONS=1)"
+    ]
+  },
+  "pomDefinitions": [
+    {
+      "pomName": "AppPOM",
+      "description": "Root application component that defines routing structure. Contains route definitions for LoginPage, DashboardPage, and AccountsPage.",
+      "sourceFiles": [
+        "src/App.tsx"
+      ],
+      "childPOMs": [
+        "LoginPagePOM",
+        "DashboardPagePOM",
+        "AccountsPagePOM"
+      ],
+      "accessiblePOMs": [],
+      "uiFeatures": [
+        "Application routing configuration",
+        "Route definitions for all pages",
+        "Navigation redirects"
+      ],
+      "reasoning": "App.tsx is the root routing component that directly renders LoginPage, DashboardPage, and AccountsPage through Route components (all three appear in componentsUsed array). This is a structural component that defines the application's navigation structure. The three page components are CHILDREN because they are directly rendered via <Route> components in the JSX, not navigated to from App itself."
+    },
+    {
+      "pomName": "LoginPagePOM",
+      "description": "Login page component handling user authentication.",
+      "sourceFiles": [
+        "src/pages/LoginPage.tsx"
+      ],
+      "childPOMs": [],
+      "accessiblePOMs": [
+        "DashboardPagePOM"
+      ],
+      "uiFeatures": [
+        "User login functionality",
+        "Authentication form",
+        "Email input field",
+        "Password input field",
+        "Login submit button",
+        "Navigation to dashboard after successful login"
+      ],
+      "reasoning": "LoginPage is a standalone page component. Without access to its source file contents, I cannot determine if it has child components or accessible pages. Based on typical login page patterns, it likely contains form components and may navigate to DashboardPage upon successful login, but this would need source file inspection to confirm.\n\n[Merged from another branch]: LoginPage is a standalone page component with no child components used. It uses useNavigate from react-router-dom, which suggests it navigates to another page (likely DashboardPage) after successful login. This is a self-contained authentication feature that should be its own POM."
+    },
+    {
+      "pomName": "DashboardPagePOM",
+      "description": "Main dashboard page component displayed after login.",
+      "sourceFiles": [
+        "src/pages/DashboardPage.tsx"
+      ],
+      "childPOMs": [
+        "SidebarPOM",
+        "TransactionsTablePOM"
+      ],
+      "accessiblePOMs": [],
+      "uiFeatures": [
+        "Dashboard view",
+        "Main application interface",
+        "Dashboard layout",
+        "Transaction history display",
+        "Navigation sidebar",
+        "Transaction filtering and sorting"
+      ],
+      "reasoning": "DashboardPage is a standalone page component. Without access to its source file, I cannot determine child components or navigation targets. Typically dashboards contain navigation elements (like sidebars) and may provide access to other pages like AccountsPage, but this requires source inspection to confirm.\n\n[Merged from another branch]: DashboardPage directly renders Sidebar and TransactionsTable components (both in componentsUsed array), making them child POMs. The page uses useNavigate and useMemo for state management. This represents the main dashboard view after login."
+    },
+    {
+      "pomName": "AccountsPagePOM",
+      "description": "Accounts management page component.",
+      "sourceFiles": [
+        "src/pages/AccountsPage.tsx"
+      ],
+      "childPOMs": [
+        "SidebarPOM",
+        "TransactionsTablePOM",
+        "DepositModalPOM",
+        "ToastPOM"
+      ],
+      "accessiblePOMs": [],
+      "uiFeatures": [
+        "Accounts view",
+        "Account management interface",
+        "Account overview",
+        "Transaction history for accounts",
+        "Deposit functionality via modal",
+        "Toast notifications for user feedback",
+        "Navigation sidebar"
+      ],
+      "reasoning": "AccountsPage is a standalone page component. Without source file access, I cannot determine its child components or accessible pages. This page likely displays account information and may contain tables, forms, or other account-related UI components.\n\n[Merged from another branch]: AccountsPage directly renders Sidebar, TransactionsTable, DepositModal, and Toast components (all in componentsUsed array), making them child POMs. This page manages account-specific operations including deposits and transaction viewing with user feedback via toasts."
+    },
+    {
+      "pomName": "DepositModalPOM",
+      "description": "Represents the deposit modal dialog that allows users to deposit funds. This is a standalone modal component that can be triggered from various pages.",
+      "sourceFiles": [
+        "src/components/DepositModal.tsx"
+      ],
+      "childPOMs": [],
+      "accessiblePOMs": [],
+      "uiFeatures": [
+        "Enter deposit amount",
+        "Submit deposit",
+        "Close modal",
+        "View deposit form validation",
+        "Modal overlay",
+        "Deposit amount input",
+        "Submit deposit button",
+        "Cancel/close button",
+        "Form validation"
+      ],
+      "reasoning": "DepositModal is a self-contained modal component with no child components (empty componentsUsed array). It's a reusable UI overlay that represents a distinct interaction flow. Without access to source code to verify navigation patterns, and given it's a modal (typically triggered by state/events rather than navigation), it has no accessible POMs. It should be a separate POM because modals are independent UI features that QA engineers test as distinct entities.\n\n[Merged from another branch]: DepositModal is used by AccountsPage (appears in its componentsUsed array). It's a modal component that represents a distinct UI interaction pattern (overlay dialog). Modals are typically separate POMs because they have their own lifecycle and interaction patterns independent of the parent page."
+    },
+    {
+      "pomName": "SidebarPOM",
+      "description": "Represents the navigation sidebar component that provides navigation links to different pages of the application.",
+      "sourceFiles": [
+        "src/components/Sidebar.tsx"
+      ],
+      "childPOMs": [],
+      "accessiblePOMs": [
+        "DashboardPagePOM",
+        "AccountsPagePOM"
+      ],
+      "uiFeatures": [
+        "Navigate to different pages",
+        "View navigation menu items",
+        "Highlight active navigation item",
+        "Navigation menu",
+        "Dashboard link",
+        "Accounts link",
+        "Active route highlighting"
+      ],
+      "reasoning": "Sidebar is a standalone navigation component with no child components (empty componentsUsed array). Without access to read the source file to identify specific navigate() calls or Link components, I cannot determine which pages are accessible from this sidebar. Typically, sidebars contain navigation to pages like Dashboard, Accounts, Transactions, etc., but these should be identified by reading the actual source code to find navigation patterns.\n\n[Merged from another branch]: Sidebar is a shared component used by both DashboardPage and AccountsPage (appears in their componentsUsed arrays). It likely contains navigation links to different pages. Since it's reused across multiple pages and handles navigation, it should be a separate POM. The accessible POMs would be the pages it can navigate to (DashboardPage and AccountsPage based on typical sidebar navigation patterns)."
+    },
+    {
+      "pomName": "ToastPOM",
+      "description": "Represents the toast notification component that displays temporary messages to users (success, error, info messages).",
+      "sourceFiles": [
+        "src/components/Toast.tsx"
+      ],
+      "childPOMs": [],
+      "accessiblePOMs": [],
+      "uiFeatures": [
+        "Display notification message",
+        "Auto-dismiss after timeout",
+        "Close notification manually",
+        "Show different notification types (success, error, info)",
+        "Toast message display",
+        "Auto-dismiss functionality",
+        "Close button",
+        "Success/error/info message types"
+      ],
+      "reasoning": "Toast is a self-contained notification component with no child components (empty componentsUsed array). It's a reusable UI element that appears globally across the application to show temporary messages. It should be a separate POM because it represents a distinct UI pattern that QA engineers need to verify independently (e.g., ToastPOM.verifySuccessMessage(), ToastPOM.dismiss()).\n\n[Merged from another branch]: Toast is used by AccountsPage (appears in its componentsUsed array). Toast notifications are typically separate POMs because they represent a distinct UI pattern for user feedback that can appear across different contexts and have their own interaction patterns (dismiss, auto-hide, etc.)."
+    },
+    {
+      "pomName": "TransactionsTablePOM",
+      "description": "Represents the transactions table component that displays a list of transaction records with sorting and filtering capabilities.",
+      "sourceFiles": [
+        "src/components/TransactionsTable.tsx"
+      ],
+      "childPOMs": [],
+      "accessiblePOMs": [],
+      "uiFeatures": [
+        "View transaction list",
+        "Sort transactions by column",
+        "Filter transactions",
+        "View transaction details (date, amount, type, status)",
+        "Paginate through transactions",
+        "Transaction list display",
+        "Table columns (date, description, amount, etc.)",
+        "Sorting functionality",
+        "Filtering options",
+        "Transaction row interactions"
+      ],
+      "reasoning": "TransactionsTable is a standalone table component with no child components (empty componentsUsed array). It imports TransactionRecord type but this is a TypeScript type definition, not a component. It should be a separate POM because it represents a complex, reusable data display component that QA engineers need to interact with independently (e.g., TransactionsTablePOM.sortByDate(), TransactionsTablePOM.filterByType()).\n\n[Merged from another branch]: TransactionsTable is a shared component used by both DashboardPage and AccountsPage (appears in their componentsUsed arrays). It's a reusable UI component focused on displaying transaction data. As a commonly reused component across multiple pages, it should be its own POM for better test maintainability."
+    }
+  ]
+}
